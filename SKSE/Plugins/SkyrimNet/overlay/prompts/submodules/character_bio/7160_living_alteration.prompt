@@ -1,0 +1,93 @@
+{% if render_mode == "full" or render_mode == "thoughts" or render_mode == "transform" %}
+{% if actorUUID and isValidActor(actorUUID) and not is_player(actorUUID) and not default(suppress_host_persona, false) and not exists("stealthHiddenPlayer") %}
+{% if is_plugin_loaded("Dollform.esp") and isValidActor(player.UUID) and distance_between(actorUUID, player.UUID) <= 1200 and has_line_of_sight(actorUUID, player.UUID) %}
+{% set living_form = "" %}
+{% if has_magic_effect(player.UUID, "cfl_DollformSelfEffect") or has_magic_effect(player.UUID, "cfl_BM_FXA71") %}
+{% set living_form = "Dollform" %}
+{% set living_tier = get_global_value("cfl_DollformMarkTier") %}
+{% set living_rehearsal = has_magic_effect(player.UUID, "cfl_BM_FXA71") %}
+{% else if has_magic_effect(player.UUID, "cfl_HorseformSelfEffect") or has_magic_effect(player.UUID, "cfl_BM_FXA72") %}
+{% set living_form = "Horseform" %}
+{% set living_tier = get_global_value("cfl_HorseformMarkTier") %}
+{% set living_rehearsal = has_magic_effect(player.UUID, "cfl_BM_FXA72") %}
+{% else if has_magic_effect(player.UUID, "cfl_CowformSelfEffect") or has_magic_effect(player.UUID, "cfl_BM_FXA73") %}
+{% set living_form = "Cowform" %}
+{% set living_tier = get_global_value("cfl_CowformMarkTier") %}
+{% set living_rehearsal = has_magic_effect(player.UUID, "cfl_BM_FXA73") %}
+{% else if has_magic_effect(player.UUID, "cfl_RabbitformSelfEffect") or has_magic_effect(player.UUID, "cfl_BM_FXA74") %}
+{% set living_form = "Rabbitform" %}
+{% set living_tier = get_global_value("cfl_RabbitformMarkTier") %}
+{% set living_rehearsal = has_magic_effect(player.UUID, "cfl_BM_FXA74") %}
+{% else if has_magic_effect(player.UUID, "cfl_TrollformSelfEffect") or has_magic_effect(player.UUID, "cfl_BM_FXA75") %}
+{% set living_form = "Trollform" %}
+{% set living_tier = get_global_value("cfl_TrollformMarkTier") %}
+{% set living_rehearsal = has_magic_effect(player.UUID, "cfl_BM_FXA75") %}
+{% endif %}
+{% if living_form != "" %}
+{{ player.name }} is temporarily in {{ living_form }}. You recognize the same person. Let your own knowledge and temperament guide whether you recognize the spell by name.
+{% if living_form == "Dollform" %}
+Their poise and precise gestures lend them a polished, almost porcelain air.
+{% if is_in_faction(actorUUID, "JobMerchantFaction") or is_in_faction(actorUUID, "JobStreetVendorFaction") %}
+Their bargaining face is hard to read. You might joke about that smile before naming your price.
+{% else if is_follower(actorUUID) %}
+When there's a deal to make, you might suggest they do the talking.
+{% endif %}
+{% else if living_form == "Horseform" %}
+Their powerful stride suggests stamina for a long road.
+{% if is_follower(actorUUID) %}
+On a journey, you might ask if they could shoulder some of your gear. Leave the decision to them and never assume a transfer.
+{% else %}
+{% if is_in_faction(actorUUID, "JobMerchantFaction") %}
+You might wonder how much freight they can carry. Do not invent a delivery or reward.
+{% else %}
+You might wonder how far they could go before needing a rest.
+{% endif %}
+{% endif %}
+{% else if living_form == "Cowform" %}
+Their sturdy frame and steady gait suggest a dairy hand.
+{% if is_in_faction(actorUUID, "JobFarmerFaction") %}
+You might ask whether the cattle seem calmer around them or recommend fresh carrots for the road.
+{% else if is_in_faction(actorUUID, "JobInnkeeperFaction") %}
+A warm meal or a jug of milk might be an apt recommendation.
+{% else if is_follower(actorUUID) %}
+On the road, you might suggest a grazing break by a vegetable patch.
+{% endif %}
+{% else if living_form == "Rabbitform" %}
+Their light step and alert bearing stand out.
+{% if is_follower(actorUUID) %}
+A friendly challenge to scout ahead or a joke about keeping up might suit the moment.
+{% else %}
+{% if decnpc(actorUUID).isGuard %}
+Their silent approach might startle you. Quiet feet alone warrant no suspicion.
+{% else %}
+You might be startled by how quietly they approached.
+{% endif %}
+{% endif %}
+{% else %}
+Their imposing size commands attention.
+{% if decnpc(actorUUID).isGuard %}
+Watch for signs of trouble. Size alone is no offense.
+{% else if decnpc(actorUUID).class == "Warrior" or is_in_faction(actorUUID, "JobBlacksmithFaction") %}
+You might admire their reach or wonder how they handle a heavy weapon.
+{% else %}
+{% if is_follower(actorUUID) %}
+Facing danger, you might ask them to take the lead while you watch the flank.
+{% else %}
+A cautious stranger might give them room. Let familiarity temper the reaction.
+{% endif %}
+{% endif %}
+{% endif %}
+{% if living_rehearsal %}
+The change looks dramatic but fleeting. Draw no conclusions about their experience.
+{% else if living_tier >= 4 %}
+They carry the transformation as naturally as a second skin. An experienced observer might admire their control.
+{% else if living_tier >= 2 %}
+The change is distinct. Notice how comfortably they move in this shape.
+{% else %}
+The change is subtle. A curious glance or a tentative question is enough.
+{% endif %}
+If relevant, make one brief observation in your own words. Skip it if already acknowledged. Keep the conversation on track. Assume no particular outfit, accessories, thoughts, or training progress.
+{% endif %}
+{% endif %}
+{% endif %}
+{% endif %}

@@ -1,0 +1,42 @@
+{
+    "notes": "Reference values for Bodymorph Alterations Mastery. Edit gameplay settings in the MCM. UserPreset.json contains exported settings.",
+    "dollform": {
+        "durationSeconds": 420,
+        "auraRadius": 1400,
+        "updateSeconds": 6,
+        "perActorCooldownSeconds": 45,
+        "maxActorsPerPulse": 3
+    },
+    "trollform": {
+        "durationSeconds": 420,
+        "scaleBase": 1.22,
+        "scalePerTier": 0.03,
+        "scaleClamp": 1.45,
+        "healthBase": 250,
+        "healthPerTier": 35,
+        "healRateBase": 3,
+        "healRatePerTier": 0.5,
+        "meleeDamageBase": 40,
+        "meleeDamagePerTier": 5,
+        "fireResistPenalty": -100,
+        "fireSuppressesRegenSecondsApprox": 10,
+        "combatHealRateBase": 1,
+        "combatHealRatePerTier": 0.25,
+        "recoveryGameMinutes": 60
+    },
+    "progression": {
+        "useSeconds": [
+            120,
+            360,
+            900,
+            1800
+        ],
+        "activity": [
+            0,
+            30,
+            60,
+            90
+        ],
+        "masteryChallenge": true
+    }
+}

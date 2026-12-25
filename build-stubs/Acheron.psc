@@ -1,0 +1,3 @@
+Scriptname Acheron Hidden
+Function RegisterForActorDefeated_Alias(ReferenceAlias akAlias) Global Native
+Function RegisterForActorRescued_Alias(ReferenceAlias akAlias) Global Native

@@ -1,0 +1,6 @@
+build/generated/
+assets/previews/
+build/*.class
+
+bin/
+obj/

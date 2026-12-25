@@ -1,0 +1,10 @@
+{
+    "int": { "steps": 4 },
+    "float": {
+        "blendseconds": 2.4,
+        "cooldownminutes": 15.0,
+        "activityseconds": 3.0,
+        "warningseconds": 30.0,
+        "trollrecoveryminutes": 60.0
+    }
+}
